@@ -673,10 +673,6 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
   gap: var(--spacing-16);
 }
 
-.card-item[onclick] {
-  cursor: pointer;
-}
-
 /* Experience card head — logo stacked above the name */
 .card-title {
   display: flex;
@@ -779,6 +775,51 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
 }
 
 /* ============================================================
+   Achievements — photo-led cards, same warm monochrome system
+   ============================================================ */
+.card-container--achievements {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+}
+
+.achievement-card {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.achievement-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--surface-paper);
+  border-bottom: 1px solid var(--color-midstone);
+}
+
+.achievement-body {
+  padding: var(--spacing-20);
+  flex: 1;
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: var(--spacing-20);
+  color: var(--color-headline-ink);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+a.card-item {
+  cursor: pointer;
+}
+
+a.card-item:focus-visible {
+  outline: 2px solid var(--color-headline-ink);
+  outline-offset: 3px;
+}
+
+/* ============================================================
    Project cards — screenshot lead, editorial body
    ============================================================ */
 .card-container--projects {
@@ -794,10 +835,14 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
+}
+
+.card-item .project-thumb {
   filter: grayscale(0.25) contrast(1.05);
 }
 
 .card-container--projects .project-body {
+  flex: 1;
   padding: var(--spacing-20);
   display: flex;
   flex-direction: column;
@@ -1507,7 +1552,7 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 1024px) {
+@media (max-width: 1180px) {
   /* Tombol CTA menyingkir duluan; sakelar tema tetap tinggal — ia satu-satunya
      jalan masuk ke tema gelap, jadi tidak boleh ikut disembunyikan. */
   .nav-cta {
@@ -1594,7 +1639,7 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .hamburger {
     display: flex;
     background: transparent;
@@ -1683,6 +1728,10 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
 
   .nav-links.show-menu li:nth-child(6) {
     transition-delay: 0.325s;
+  }
+
+  .nav-links.show-menu li:nth-child(7) {
+    transition-delay: 0.37s;
   }
 
   /* Barisnya berbalik jadi Paper saat disentuh — di perangkat sentuh tidak ada
@@ -1956,6 +2005,7 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
   .card-item:hover .card-role,
   .card-item:hover .card-summary,
   .card-item:hover .card-highlight,
+  .card-item:hover .card-link,
   .card-item:hover .project-body p,
   .card-item:hover .skills,
   .education-item:hover h3,
@@ -2006,6 +2056,7 @@ html.is-theming[data-theme="dark"] .nav-theme__opt[data-theme-opt="dark"] {
   .card-item .card-role,
   .card-item .card-summary,
   .card-item .card-highlight,
+  .card-item .card-link,
   .card-item .card-period,
   .card-item .skills,
   .card-item .project-body p,

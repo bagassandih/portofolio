@@ -36,6 +36,9 @@ async function loadData() {
     // EXPERIENCE SECTION
     experienceSection(jsonData);
 
+    // ACHIEVEMENTS SECTION
+    achievementsSection(jsonData);
+
     // EDUCATION SECTION
     educationSection(jsonData);
 
@@ -160,6 +163,7 @@ function navSection(data) {
     const list = document.getElementById("nav_links");
     if (list) {
       list.innerHTML = (nav.LINKS || [])
+        .filter((link) => link.TARGET !== "achievements" || data?.ACHIEVEMENTS?.length)
         .map((link) => `<li><a href="#" onclick="scrollElement('${link.TARGET}')">${link.LABEL}</a></li>`)
         .join("");
     }
@@ -174,6 +178,7 @@ function sectionsSection(data) {
   try {
     const sections = data?.SECTIONS || {};
     setText("section_title_experience", sections.EXPERIENCE);
+    setText("section_title_achievements", sections.ACHIEVEMENTS);
     setText("section_title_education", sections.EDUCATION);
     setText("section_title_skills", sections.SKILLS);
     setText("section_title_project", sections.PROJECT);
@@ -310,6 +315,64 @@ function experienceSection(data) {
   }
 }
 
+function achievementsSection(data) {
+  try {
+    const section = document.getElementById("achievements");
+    const list = document.getElementById("achievements_list");
+    if (!section || !list) return;
+
+    const achievements = data?.ACHIEVEMENTS || [];
+    list.replaceChildren();
+    section.hidden = !achievements.length;
+    if (!achievements.length) return;
+
+    // Reuse the experience card hierarchy and existing Paper / Ink styles.
+    // Optional fields are omitted rather than rendered as empty labels.
+    achievements.forEach((achievement) => {
+      // A real link makes the whole card clickable and keyboard accessible.
+      const link = achievement.LINK && /^https:\/\//i.test(achievement.LINK);
+      const card = document.createElement(link ? "a" : "article");
+      card.className = "card-item achievement-card reveal";
+      if (link) {
+        card.href = achievement.LINK;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+      }
+
+      if (achievement.IMAGE) {
+        const image = document.createElement("img");
+        image.className = "achievement-photo project-thumb";
+        image.alt = achievement.IMAGE_ALT || "";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.addEventListener("error", () => image.remove(), { once: true });
+        image.src = achievement.IMAGE;
+        card.append(image);
+      }
+
+      const heading = document.createElement("div");
+      heading.className = "card-heading achievement-body";
+      const add = (tag, className, value) => {
+        if (!value) return;
+        const element = document.createElement(tag);
+        element.className = className;
+        element.textContent = value;
+        heading.append(element);
+      };
+      add("h3", "card-title-company", achievement.TITLE);
+      add("span", "card-role", achievement.AWARD);
+      add("span", "card-period", [achievement.ORGANIZER, achievement.PERIOD].filter(Boolean).join(" · "));
+      add("p", "card-summary", achievement.DESCRIPTION);
+      add("p", "card-highlight", achievement.HIGHLIGHT);
+      if (link) add("span", "card-link", achievement.LINK_LABEL);
+      card.append(heading);
+      list.append(card);
+    });
+  } catch (error) {
+    console.error("Gagal mengambil data ACHIEVEMENTS:", error);
+  }
+}
+
 function educationSection(data) {
   try {
     if (!data?.EDUCATIONS) throw new Error("Data EDUCATIONS tidak ditemukan");
@@ -400,8 +463,15 @@ function projectSection(data) {
 
     const projectElement = document.getElementById("project_list");
     data.PROJECTS.forEach((project) => {
-      projectElement.innerHTML += `
-         <div class="card-item" onclick="openLink('${project.LINK}')">
+      const link = project.LINK?.trim();
+      const card = document.createElement(link ? "a" : "article");
+      card.className = "card-item";
+      if (link) {
+        card.href = /^https?:\/\//i.test(link) ? link : "https://" + link;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+      }
+      card.innerHTML = `
           <img class="project-thumb" src="${project.IMAGE}" alt="Tangkapan layar ${project.TITLE}">
           <div class="project-body">
             <h3 class="card-title-company">${project.TITLE}</h3>
@@ -414,8 +484,15 @@ function projectSection(data) {
             }).join("")}
             </div>
           </div>
-        </div>
-          `;
+      `;
+      if (link) {
+        const label = document.createElement("span");
+        label.className = "card-link";
+        label.textContent = project.LINK_LABEL || (card.hostname === "github.com"
+          ? "View on GitHub ↗" : "Visit website ↗");
+        card.querySelector(".project-body").append(label);
+      }
+      projectElement.append(card);
     });
   } catch (error) {
     console.error("Gagal mengambil data PROJECTS:", error);

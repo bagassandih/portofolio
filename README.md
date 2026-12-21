@@ -25,7 +25,7 @@ Ada satu pengecualian kecil: **foto hero** memakai dua berkas — foto asli dan 
 - 📱 **Responsive** — layout menyesuaikan dari mobile hingga desktop, dengan menu hamburger.
 - 📄 **Download resume** — tombol untuk mengunduh resume (PDF) langsung dari situs.
 - ✉️ **Kontak email** — toast SweetAlert2 menampilkan alamat email saat kartu Gmail diklik.
-- 🎨 **"Henry"** — 100% monokrom hangat: kanvas Paper `#fafafa` & panel Ink `#2a2722`, tanpa aksen kromatik, radius 12px saja, flat tanpa shadow, layout full-bleed editorial. Satu-satunya elemen berwarna di halaman adalah **foto hero saat diam** — itu keputusan sadar; begitu di-hover, platnya kembali sepenuhnya dua tinta.
+- 🎨 **"Henry"** — 100% monokrom hangat: kanvas Paper `#fafafa` & panel Ink `#2a2722`, tanpa aksen kromatik, radius 12px saja, flat tanpa shadow, layout full-bleed editorial. Foto hero dan gambar kartu tampil berwarna saat diam — itu keputusan sadar; begitu di-hover, platnya kembali sepenuhnya dua tinta.
 - ✒️ **Tiga register tipografi** — Inter 400/700 (substitusi Neue Montreal) untuk UI/body, Fraunces (substitusi Louize Display/Louize) untuk headline serif editorial, dan Antonio (substitusi Manuka) untuk masthead ultra-condensed "Selected Works".
 - 🖨️ **Gimik plat cetak** — foto hero memudar dan berganti jadi halftone dua tinta (Ink di atas Paper) sambil meleset 3px, sehingga kertas menyembul di tepinya seperti cetakan yang salah register. Titik halftone-nya membesar-mengecil mengikuti terang-gelap foto, bukan pola seragam. Keadaannya satu, jalan masuknya dua: **hover** di perangkat berpenunjuk presisi, dan di layar sentuh — yang tidak punya hover — **satu pass otomatis** begitu plat masuk layar (itu yang mengajarkannya, tanpa perlu label apa pun) lalu **ketukan** untuk menukarnya bolak-balik. Di sana platnya dipromosikan jadi tombol sungguhan: bisa dijangkau keyboard, keadaannya diumumkan lewat `aria-pressed`, dan Enter/Space ikut menukar. Teksnya dari `LABELS.PLATE_TOGGLE`. Gerak plat sengaja tidak digerbangi penunjuk, hanya `prefers-reduced-motion` — tanpa transisi, pass-nya datang sebagai kedipan dan tidak lagi terbaca sebagai cetakan.
 - 🌗 **Dua tema — Paper & Ink** — sakelar `MODE [ PAPER › INK ]` di navigasi membalik seluruh halaman: kertas jadi tinta, tinta jadi kertas. Ini bukan sekadar "mode gelap" — panel Ink yang tadinya gelap berubah jadi terang, dan sebaliknya, persis seperti mencetak negatifnya. Kata yang mewakili tema aktif naik ukurannya, yang lain tinggal abu-abu (Pebble) — penekanannya dari skala, bukan dari warna, sesuai pola "Nav Link" di `reference/`. Saat berganti, kata yang baru aktif meleset 3px lalu duduk di register-nya, bahasa cetak yang sama dengan plat hero. Halaman selalu mulai dari Paper; pilihanmu diingat di peramban dan dipasang sebelum halaman tergambar, jadi tidak ada kedipan terang saat dibuka ulang.
@@ -51,10 +51,11 @@ Ada satu pengecualian kecil: **foto hero** memakai dua berkas — foto asli dan 
 
 1. **Home** — badge role, nama (display), deskripsi singkat, tombol _Download Resume_ & _Contact Me_.
 2. **Work Experience** — riwayat pekerjaan beserta tech stack tiap posisi.
-3. **Education** — pendidikan formal, bootcamp, dan kursus online.
-4. **Skills** — dibagi menjadi _Hardskill_, _Other Skills_, dan _Softskill_.
-5. **Project** — kartu proyek (klik untuk membuka repository/demo).
-6. **Contact** — judul section, LinkedIn, YouTube, Instagram, Gmail, dan GitHub, prosa editorial, dan baris ketersediaan.
+3. **Achievements** — kartu pencapaian dan penghargaan profesional, dari `ACHIEVEMENTS` di `data/data.json`. Foto mengikuti efek hover Selected Works di kedua tema; jika ada `LINK`, seluruh kartu membuka tautan di tab baru.
+4. **Education** — pendidikan formal, bootcamp, dan kursus online.
+5. **Skills** — dibagi menjadi _Hardskill_, _Other Skills_, dan _Softskill_.
+6. **Project** — kartu proyek (klik untuk membuka repository/demo).
+7. **Contact** — judul section, LinkedIn, YouTube, Instagram, Gmail, dan GitHub, prosa editorial, dan baris ketersediaan.
 
 ## Project Structure
 
@@ -112,8 +113,8 @@ Alternatif lain: gunakan extension **Live Server** di VS Code.
 
 ## Customization
 
-1. **Konten** — edit `data/data.json`. Tambah/hapus pengalaman, project, skill, kontak, atau ubah bio di bagian `HOME.DESCRIPTION`. Teks antarmuka yang berdiri sendiri ada di `LABELS` (tombol, label pembaca layar, kata di sakelar tema, label tombol plat hero) dan `SECTIONS` (judul section) — tidak ada satu pun yang ditulis di `index.html`.
-2. **Gambar & resume** — letakkan file di `assets/images/` atau `assets/docs/`, lalu perbarui path di `data.json`. Khusus **foto hero**, ada langkah tambahan — lihat [Mengganti foto hero](#mengganti-foto-hero) di bawah.
+1. **Konten** — edit `data/data.json`. Tambah/hapus pengalaman, achievement, project, skill, kontak, atau ubah bio di bagian `HOME.DESCRIPTION`. Teks antarmuka yang berdiri sendiri ada di `LABELS` (tombol, label pembaca layar, kata di sakelar tema, label tombol plat hero) dan `SECTIONS` (judul section) — tidak ada satu pun yang ditulis di `index.html`.
+2. **Gambar & resume** — letakkan file di `assets/images/` atau `assets/docs/`, lalu perbarui path di `data.json`. Foto achievement DevFlow berada di `assets/images/achievements/DSC0001.jpeg`. Khusus **foto hero**, ada langkah tambahan — lihat [Mengganti foto hero](#mengganti-foto-hero) di bawah.
 3. **Tampilan** — ubah palet warna, font, atau spacing di `:root` pada `css/style.css`. Palet saat ini (gaya "Henry"):
    - Paper (kanvas/kartu): `#fafafa` · Ink (panel gelap/footer): `#2a2722` · Sepia (teks sekunder): `#3e3b36` · Ash (teks muted): `#666666`
    - Hairline (border kartu): `#eeeeee` · Midstone (border muted): `#9f9f9f`

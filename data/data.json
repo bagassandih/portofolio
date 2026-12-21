@@ -115,6 +115,20 @@
                 ]
             }
         ],
+        "ACHIEVEMENTS": [
+            {
+                "TITLE": "DevFlow",
+                "AWARD": "1st Place — Hackathon",
+                "ORGANIZER": "Badan Sistem Informasi UII",
+                "PERIOD": "2026",
+                "DESCRIPTION": "Co-developed an internal initiative to streamline software development workflows in collaboration with frontend engineers and project management.",
+                "HIGHLIGHT": "Used across seven sprints before the internal hackathon.",
+                "IMAGE": "./assets/images/achievements/DSC0001.jpeg",
+                "IMAGE_ALT": "The DevFlow team receiving the first-place award at the 2026 BSI UII hackathon",
+                "LINK": "https://lnkd.in/p/gT4CNFK5",
+                "LINK_LABEL": "View LinkedIn post ↗"
+            }
+        ],
         "EDUCATIONS": [
             {
                 "TITLE": "Software Engineer Fundamental",
@@ -421,6 +435,10 @@
                     "TARGET": "experience"
                 },
                 {
+                    "LABEL": "Achievements",
+                    "TARGET": "achievements"
+                },
+                {
                     "LABEL": "Education",
                     "TARGET": "education"
                 },
@@ -440,6 +458,7 @@
         },
         "SECTIONS": {
             "EXPERIENCE": "Work Experience",
+            "ACHIEVEMENTS": "Achievements",
             "EDUCATION": "Education",
             "SKILLS": "Skills",
             "PROJECT": "Selected Works",
