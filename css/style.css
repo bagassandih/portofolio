@@ -849,6 +849,35 @@ a.card-item:focus-visible {
   gap: var(--spacing-12);
 }
 
+/* Seluruh kartu membuka aplikasi. Tautan repositori punya area klik sendiri. */
+.project-with-source {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-16);
+  margin-top: auto;
+}
+
+.project-links a:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-links a:last-child {
+  position: relative;
+  z-index: 1;
+}
+
+.project-links a:is(:focus-visible, :hover) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .project-body .card-title-company {
   font-size: var(--text-heading-sm);
 }

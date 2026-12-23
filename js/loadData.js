@@ -464,12 +464,15 @@ function projectSection(data) {
     const projectElement = document.getElementById("project_list");
     data.PROJECTS.forEach((project) => {
       const link = project.LINK?.trim();
-      const card = document.createElement(link ? "a" : "article");
+      const source = project.SOURCE?.trim();
+      const dual = link && /^https:\/\/github\.com\//i.test(source || "");
+      const card = document.createElement(link && !dual ? "a" : "article");
       card.className = "card-item";
+      const primary = dual ? document.createElement("a") : card;
       if (link) {
-        card.href = /^https?:\/\//i.test(link) ? link : "https://" + link;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+        primary.href = /^https?:\/\//i.test(link) ? link : "https://" + link;
+        primary.target = "_blank";
+        primary.rel = "noopener noreferrer";
       }
       card.innerHTML = `
           <img class="project-thumb" src="${project.IMAGE}" alt="Tangkapan layar ${project.TITLE}">
@@ -486,11 +489,28 @@ function projectSection(data) {
           </div>
       `;
       if (link) {
-        const label = document.createElement("span");
+        const label = dual ? primary : document.createElement("span");
         label.className = "card-link";
-        label.textContent = project.LINK_LABEL || (card.hostname === "github.com"
+        label.textContent = project.LINK_LABEL || (primary.hostname === "github.com"
           ? "View on GitHub ↗" : "Visit website ↗");
-        card.querySelector(".project-body").append(label);
+        const body = card.querySelector(".project-body");
+        if (dual) {
+          card.classList.add("project-with-source");
+          const links = document.createElement("div");
+          links.className = "project-links";
+          const repo = document.createElement("a");
+          repo.className = "card-link";
+          repo.textContent = "GitHub ↗";
+          repo.href = source;
+          repo.target = "_blank";
+          repo.rel = "noopener noreferrer";
+          primary.setAttribute("aria-label", "Open app — " + project.TITLE);
+          repo.setAttribute("aria-label", "GitHub — " + project.TITLE);
+          links.append(primary, repo);
+          body.append(links);
+        } else {
+          body.append(label);
+        }
       }
       projectElement.append(card);
     });

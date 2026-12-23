@@ -280,6 +280,22 @@
         ],
         "PROJECTS": [
             {
+                "LINK": "https://porsi-jurnal.vercel.app/",
+                "LINK_LABEL": "Open app ↗",
+                "SOURCE": "https://github.com/bagassandih/porsi-jurnal",
+                "IMAGE": "./assets/images/projects/asset-36.png",
+                "TITLE": "Porsi - AI Food & Activity Journal",
+                "DESCRIPTION": "A calorie tracker that turns one Indonesian chat message into editable meal and workout entries. Users review each estimate before saving it to a private journal synced across devices.",
+                "SKILLS": [
+                    "Next.js",
+                    "TypeScript",
+                    "Supabase",
+                    "PostgreSQL",
+                    "NVIDIA NIM",
+                    "Vercel"
+                ]
+            },
+            {
                 "LINK": "github.com/bagassandih/coin-scope",
                 "IMAGE": "./assets/images/projects/asset-35.png",
                 "TITLE": "Coin Scope - Top 5 coins with the highest Weighted Score",
